@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock, Paper, Scissors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="rps-game">
+    <h1 class="rps-title">Rock Paper Scissors Game</h1>
+
+    <div class="rps-buttons">
+      <button class="rps-button" onclick="playGame('Rock')">
+        <img src="images/Rock.jpg" alt="Rock" width="40" height="40">
+        <br>Rock
+      </button>
+
+      <button class="rps-button" onclick="playGame('Paper')">
+        <img src="images/Paper.jpg" alt="Paper" width="40" height="40">
+        <br>Paper
+      </button>
+
+      <button class="rps-button" onclick="playGame('Scissor')">
+        <img src="images/Scissors.jpg" alt="Scissor" width="40" height="40">
+        <br>Scissor
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    function playGame(userChoice) {
+      const randomNumber = Math.random() * 3;
+      let computerChoice;
+
+      if (randomNumber <= 1) {
+        computerChoice = 'Rock';
+      } else if (randomNumber <= 2) {
+        computerChoice = 'Paper';
+      } else {
+        computerChoice = 'Scissor';
+      }
+
+      let resultMsg;
+      if (userChoice === computerChoice) {
+        resultMsg = "It's tie Game";
+      } else if (
+        (userChoice === 'Rock' && computerChoice === 'Scissor') ||
+        (userChoice === 'Paper' && computerChoice === 'Rock') ||
+        (userChoice === 'Scissor' && computerChoice === 'Paper')
+      ) {
+        resultMsg = "You Win";
+      } else {
+        resultMsg = "Computer Win";
+      }
+
+      Swal.fire({
+        title: `You chose ${userChoice}`,
+        text: `Computer chose ${computerChoice}. ${resultMsg}`,
+        icon: resultMsg === "You Win" ? 'success' : resultMsg === "It's tie Game" ? 'info' : 'error',
+        confirmButtonText: 'Play Again',
+        backdrop: `
+          rgba(0,0,123,0.4)
+          url("https://media.tenor.com/gxFs2FJh9VgAAAAi/vs-versus.gif")
+          center top
+          no-repeat
+        `
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+.rps-game {
+  text-align: center;
+  padding: 20px;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  background-color: #e1a1ce;
+  min-height: 100vh;
+}
+
+.rps-title {
+  font-size: 3rem;
+  color: #333;
+  font-weight: 900;
+  margin-bottom: 80px;
+}
+
+.rps-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+}
+
+.rps-button {
+  background-color: #ffd3d3;
+  border: none;
+  border-radius: 50%;
+
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 150px;
+  outline: none;
+}
+
+.rps-button:hover {
+  color: #000000;
+}
+
+.rps-button img {
+  border-radius: 50%;
+
+  border: 1px solid #ccc;
+  height: 100%;
+  width: 140px;
+}
